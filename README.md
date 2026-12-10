@@ -11,7 +11,8 @@
 ## Overview
 
 A [Termix](https://github.com/Termix-SSH/Termix) plugin that brings [Coolify](https://coolify.io) servers,
-applications, services and databases into Termix, so they can be used from Termix's UI, API and MCP.
+applications, services and databases into Termix's UI and API. Coolify actions are also available through
+Termix's built-in MCP server and the plugin's own MCP endpoint, but the two expose different actions.
 
 See [CHANGELOG.md](CHANGELOG.md) for what is in each release, and [docs/index.md](docs/index.md) for how to use it.
 
@@ -25,11 +26,26 @@ See [CHANGELOG.md](CHANGELOG.md) for what is in each release, and [docs/index.md
 - Start, stop, restart and deploy applications, services and databases
 - Server metrics, traffic and package updates
 - Public read-only status pages
-- Every Coolify API operation from Termix's API, CLI and MCP, and a `coolify.client` service for other plugins
+- Coolify API access from Termix's API and CLI, and a `coolify.client` service for other plugins
+- [A dedicated MCP endpoint](docs/index.md#use-with-an-mcp-client). Termix's built-in MCP server and assistant
+  can list rollback images, but cannot roll back an application. The plugin's endpoint can roll back only
+  when changes over MCP are allowed and the caller confirms the action.
 
 <br />
 
-## Install from this repo's registry
+## Install
+
+### Community registry
+
+For a fresh install, open **Plugins → Registries** in Termix and enable the Community registry. In
+**Plugins → Browse**, find **Coolify for Termix**, choose the Community listing, and review the permissions
+before installing. Coolify for Termix 1.0.6 requires Termix 26.11.2 or newer for stable installs.
+
+Updates come from the registry you installed from. A release in the publisher registry does not reach
+Community installs until that version is approved for the Community registry. If you already installed
+from this repo's registry, keep using it for updates.
+
+### Publisher registry
 
 This repo is its own Termix registry, published by its owner. In Termix, open **Plugins**, **Registries**,
 **Add registry**, and paste:
@@ -39,7 +55,8 @@ https://raw.githubusercontent.com/pacnpal/termix-coolify-plugin/registry/index.j
 ```
 
 Choose **Check** and compare the key id Termix shows with the one below before you choose **Trust and add**.
-Coolify for Termix then installs and updates from it.
+Then open **Plugins → Browse**, find **Coolify for Termix**, and choose this registry's listing. That install
+will get updates from this registry.
 
 **Key id:** `d07bfdc9da00b6e7`
 
