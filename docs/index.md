@@ -9,7 +9,9 @@ the plugin's MCP endpoint and the `coolify.client` service for other plugins.
 
 ## Turn it on
 
-1. Install Coolify for Termix from the Plugins tab.
+1. In Termix, open **Plugins → Registries** and enable the Community registry. In **Plugins → Browse**,
+   choose **Coolify for Termix** from Community and review the permissions before installing. To use the
+   publisher registry instead, see the [publisher registry setup](https://github.com/pacnpal/termix-coolify-plugin#publisher-registry).
 2. Open the Coolify tab from the sidebar, or use the "Connect Coolify" step in setup.
 
 ## Connect a Coolify instance
@@ -390,10 +392,13 @@ configure; services and databases have no rollback.
 - Moving to another application, or closing the view, while the confirm is open sends nothing.
 
 `coolify.rollback` (on a Linked host's application) and `coolify.resource-rollback` (by connection and uuid)
-do the same from Operations Center, Automations, the CLI, the Termix API and MCP, with the image picked from
-`coolify.rollback-images` or `coolify.resource-rollback-images`. They are destructive, so Termix confirms
-them, and the confirm names the tag. A rollback is also the **undo** of a deploy: deploying an application
-records the image it ran before, and undoing the run in Operations Center rolls back to it.
+do the same from Operations Center, Automations, the CLI and the Termix API. Pick the image using
+`coolify.rollback-images` or `coolify.resource-rollback-images`. Termix's built-in MCP server and assistant
+can list rollback images, but do not offer either rollback action. The [plugin's own MCP endpoint](#use-with-an-mcp-client)
+offers both actions, subject to the caller's permissions, **Allow changes over MCP** and explicit confirmation.
+
+A rollback is also the **undo** of a deploy: deploying an application records the image it ran before,
+and undoing the run in Operations Center rolls back to it.
 
 ## Dashboard cards and homepage widgets
 
