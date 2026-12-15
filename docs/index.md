@@ -14,9 +14,22 @@ the plugin's MCP endpoint and the `coolify.client` service for other plugins.
 
 ## Connect a Coolify instance
 
-1. In Coolify, open Keys & Tokens, API tokens, and create a token with the abilities **read, read:sensitive,
-   write and deploy**. Everything works with these except deletes and instance settings, and a leaked token
-   can't wipe your resources. Add `delete`, or use `root`, only if you want those from Termix.
+1. In Coolify, open Keys & Tokens → API tokens. For inventory and status checks, start with `read` and
+   select only the projects, environments or resources you need to see.
+   - Add `deploy` only for lifecycle actions such as deploy, restart or stop.
+   - Add `write` only for configuration changes. Some changes that run on a server immediately also
+     need `deploy`.
+   - Add `read:sensitive` only when you need supported data such as container logs or sensitive fields.
+     The token owner's role and access still apply.
+   - Leave `delete` and `root` off unless a specific task requires them. A token with `write` or
+     `deploy` can still make disruptive changes without `delete`.
+
+   A token limited to selected resources can still connect and list those resources even if team or
+   server requests return `403`. A successful `read` can also have sensitive fields redacted. For a
+   feature you need, check the operation's ability, resource scope and token-owner role before
+   widening access. See [Coolify's API permissions](https://coolify.io/docs/api/permissions) and
+   [token setup](https://coolify.io/docs/core/security/credentials/api-tokens).
+
 2. In the Coolify tab, choose **Add connection** and enter a name, the address you open Coolify at and the
    token.
 3. Under **Advanced**, if you need them:
