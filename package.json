@@ -38,7 +38,7 @@
     "react-i18next": "^17.1.13",
     "semver": "^7.8.6",
     "sonner": "^2.0.8",
-    "typescript": "~7.0.2",
+    "typescript": "~7.1.0",
     "vitest": "^5.1.0"
   },
   "peerDependencies": {
